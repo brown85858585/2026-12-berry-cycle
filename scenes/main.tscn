@@ -20,5 +20,5 @@ visible = false
 
 [node name="Flowers" type="Node2D" parent="." unique_id=2125695134]
 script = ExtResource("4_jyhfs")
-min_flowers = 6
-max_flowers = 10
+min_flowers = 5
+max_flowers = 7

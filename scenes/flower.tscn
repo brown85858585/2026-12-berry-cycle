@@ -5,8 +5,8 @@
 
 [node name="Flower" type="Area2D" unique_id=1396482477 groups=["flowers"]]
 script = ExtResource("1_flower")
-wither_min = 10.0
-wither_max = 20.0
+wither_min = 15
+wither_max = 30
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2055600424]
 texture_filter = 1
