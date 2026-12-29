@@ -8,8 +8,8 @@ signal state_changed(stage: int)
 signal watered
 
 ## Полное время увядания, сек. Каждый цветок получает случайное в этом диапазоне.
-@export var wither_min := 5.0
-@export var wither_max := 10.0
+@export var wither_min := 10
+@export var wither_max := 20
 ## Число стадий = кадрам анимации (0 свежий ... 3 совсем завял).
 const STAGE_COUNT := 4
 
