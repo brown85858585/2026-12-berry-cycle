@@ -1,16 +1,131 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://d1c5m20xhyx0s"]
 
-[ext_resource type="Script" path="res://scripts/bot.gd" id="1_bot"]
+[ext_resource type="Script" uid="uid://cqx2n06y7vsfc" path="res://scripts/bot.gd" id="1_bot"]
+[ext_resource type="Texture2D" uid="uid://ruykjw5rs0eo" path="res://assets/Gum Bot sprites.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="at_idle"]
+atlas = ExtResource("2_sheet")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_i1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_i2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_i3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_r1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_r2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_r3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_r4"]
+atlas = ExtResource("2_sheet")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_r5"]
+atlas = ExtResource("2_sheet")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="at_r6"]
+atlas = ExtResource("2_sheet")
+region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bot"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_i3")
+}],
+"loop": 1,
+"name": &"idle_alt",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_r1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r3")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r4")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r5")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r6")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_r1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r3")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r4")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r5")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_r6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 12.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bot"]
-radius = 8.0
+radius = 7.0
 
-[node name="Bot" type="CharacterBody2D"]
+[node name="Bot" type="CharacterBody2D" unique_id=25770019]
 script = ExtResource("1_bot")
 
-[node name="Body" type="Polygon2D" parent="."]
-color = Color(0.9, 0.5, 0.2, 1)
-polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2127338536]
+texture_filter = 1
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_bot")
+animation = &"run"
+autoplay = "idle"
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1968037165]
 shape = SubResource("CircleShape2D_bot")
