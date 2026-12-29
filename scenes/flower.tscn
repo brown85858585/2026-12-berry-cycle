@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bb2r6gp5mt4xy"]
+
+[ext_resource type="Script" uid="uid://xrrrnmrh35hx" path="res://scripts/flower.gd" id="1_flower"]
+[ext_resource type="SpriteFrames" uid="uid://caic041ndj1yn" path="res://assets/flower_frames.tres" id="2_frames"]
+
+[node name="Flower" type="Area2D" unique_id=1396482477 groups=["flowers"]]
+script = ExtResource("1_flower")
+wither_min = 10.0
+wither_max = 20.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2055600424]
+texture_filter = 1
+position = Vector2(0, -6)
+sprite_frames = ExtResource("2_frames")
+animation = &"turnip"

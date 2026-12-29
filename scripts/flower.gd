@@ -1,0 +1,75 @@
+extends Area2D
+## Цветок с жизненным циклом: свежий -> вянет -> завял.
+## Стадии берутся из кадров 2-5 спрайтлиста: кадр 2 самый живой,
+## кадр 5 самый вялый. Полив возвращает цветок в начало цикла.
+## Для бота: цветок в группе "flowers", у него есть can_be_watered() и water().
+
+signal state_changed(stage: int)
+signal watered
+
+## Полное время увядания, сек. Каждый цветок получает случайное в этом диапазоне.
+@export var wither_min := 5.0
+@export var wither_max := 10.0
+## Число стадий = кадрам анимации (0 свежий ... 3 совсем завял).
+const STAGE_COUNT := 4
+
+var crop_name := "turnip"
+var stage := 0
+var wither_time := 6.0
+var is_being_watered := false
+
+var _stage_timer := 0.0
+
+@onready var _sprite: AnimatedSprite2D = $Sprite
+
+
+func _ready() -> void:
+	_restart()
+	_apply_stage()
+
+
+func set_crop(cname: String) -> void:
+	crop_name = cname
+	_apply_stage()
+
+
+func can_be_watered() -> bool:
+	return stage > 0 and not is_being_watered
+
+
+func water() -> void:
+	_restart()
+	_flash()
+
+
+func _process(delta: float) -> void:
+	if stage >= STAGE_COUNT - 1 or is_being_watered:
+		return
+	_stage_timer += delta
+	var stage_len := wither_time / float(STAGE_COUNT - 1)
+	var new_stage := clampi(int(_stage_timer / stage_len), 0, STAGE_COUNT - 1)
+	if new_stage != stage:
+		stage = new_stage
+		_apply_stage()
+		state_changed.emit(stage)
+
+
+func _restart() -> void:
+	stage = 0
+	_stage_timer = 0.0
+	wither_time = randf_range(wither_min, wither_max)
+	_apply_stage()
+	watered.emit()
+
+
+func _apply_stage() -> void:
+	if not _sprite:
+		return
+	_sprite.animation = StringName(crop_name)
+	_sprite.frame = stage
+
+
+func _flash() -> void:
+	_sprite.modulate = Color(1.5, 1.5, 1.9)
+	var tween := create_tween()
+	tween.tween_property(_sprite, "modulate", Color.WHITE, 0.4)
