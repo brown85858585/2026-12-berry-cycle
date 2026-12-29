@@ -1,3 +1,4 @@
+class_name Flower
 extends Area2D
 ## Цветок с жизненным циклом: свежий -> вянет -> завял.
 ## Стадии берутся из кадров 2-5 спрайтлиста: кадр 2 самый живой,
@@ -8,17 +9,18 @@ signal state_changed(stage: int)
 signal watered
 
 ## Полное время увядания, сек. Каждый цветок получает случайное в этом диапазоне.
-@export var wither_min := 10
-@export var wither_max := 20
+@export var wither_min: int = 10
+@export var wither_max: int = 20
+
 ## Число стадий = кадрам анимации (0 свежий ... 3 совсем завял).
 const STAGE_COUNT := 4
 
-var crop_name := "turnip"
-var stage := 0
-var wither_time := 6.0
-var is_being_watered := false
+var crop_name: StringName = &"turnip"
+var stage: int = 0
+var wither_time: float = 6.0
+var is_being_watered: bool = false
 
-var _stage_timer := 0.0
+var _stage_timer: float = 0.0
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 
@@ -28,7 +30,7 @@ func _ready() -> void:
 	_apply_stage()
 
 
-func set_crop(cname: String) -> void:
+func set_crop(cname: StringName) -> void:
 	crop_name = cname
 	_apply_stage()
 
@@ -46,8 +48,8 @@ func _process(delta: float) -> void:
 	if stage >= STAGE_COUNT - 1 or is_being_watered:
 		return
 	_stage_timer += delta
-	var stage_len := wither_time / float(STAGE_COUNT - 1)
-	var new_stage := clampi(int(_stage_timer / stage_len), 0, STAGE_COUNT - 1)
+	var stage_len: float = wither_time / float(STAGE_COUNT - 1)
+	var new_stage: int = clampi(int(_stage_timer / stage_len), 0, STAGE_COUNT - 1)
 	if new_stage != stage:
 		stage = new_stage
 		_apply_stage()
@@ -65,11 +67,11 @@ func _restart() -> void:
 func _apply_stage() -> void:
 	if not _sprite:
 		return
-	_sprite.animation = StringName(crop_name)
+	_sprite.animation = crop_name
 	_sprite.frame = stage
 
 
 func _flash() -> void:
 	_sprite.modulate = Color(1.5, 1.5, 1.9)
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_property(_sprite, "modulate", Color.WHITE, 0.4)

@@ -7,7 +7,6 @@ signal status_changed(text: String)
 
 ## Скорость движения.
 @export var speed: float = 60.0
-@export var state: StringName = &"idle"
 ## Истинно, если на спрайте бот смотрит вправо. Если на экране бот бежит
 ## спиной вперёд, поменяйте этот флажок в инспекторе на false.
 @export var sprite_faces_right: bool = true
@@ -19,16 +18,22 @@ signal status_changed(text: String)
 ## Как часто бот осматривает поле в поисках сухого цветка, сек.
 @export var scan_interval: float = 0.4
 
-## Границы поля внутри окна 320x220, чтобы бот не уходил за край.
-const WORLD_RECT := Rect2(16, 16, 288, 188)
-
 const STATE_IDLE := &"idle"
 const STATE_WALK := &"walk"
 const STATE_TO_FLOWER := &"walk_to_flower"
 const STATE_WATERING := &"watering"
 
+## Текст статуса для каждого состояния — в одном месте, без match.
+const STATUS_TEXT := {
+	STATE_IDLE: "отдыхает",
+	STATE_WALK: "идёт",
+	STATE_TO_FLOWER: "идёт поливать",
+	STATE_WATERING: "поливает",
+}
+
+var state: StringName = STATE_IDLE
 var _target: Vector2 = Vector2.ZERO
-var _flower: Node2D = null
+var _flower: Flower = null
 var _scan_timer: float = 0.0
 var _wait_timer: Timer
 var _water_timer: Timer
@@ -38,6 +43,9 @@ var _waves: WaterWaves
 
 
 func _ready() -> void:
+	# Бот регистрируется в сервис-локаторе; UI подписывается на него сам.
+	Services.register(&"bot", self)
+
 	_wait_timer = Timer.new()
 	_wait_timer.one_shot = true
 	_wait_timer.timeout.connect(_pick_new_target)
@@ -112,7 +120,7 @@ func _try_find_flower() -> void:
 	_flower = null
 	var best_distance: float = INF
 	for node in get_tree().get_nodes_in_group("flowers"):
-		var flower := node as Node2D
+		var flower := node as Flower
 		if flower == null or not flower.can_be_watered():
 			continue
 		var distance := global_position.distance_to(flower.global_position)
@@ -146,22 +154,21 @@ func _change_state(new_state: StringName) -> void:
 	if state == new_state:
 		return
 	state = new_state
-	match state:
-		STATE_WALK:
-			status_changed.emit("идёт")
-		STATE_IDLE:
-			status_changed.emit("отдыхает")
-		STATE_TO_FLOWER:
-			status_changed.emit("идёт поливать")
-		STATE_WATERING:
-			status_changed.emit("поливает")
+	status_changed.emit(STATUS_TEXT[new_state])
 
 
 func _pick_new_target() -> void:
+	var rect := _field_rect()
 	_target = Vector2(
-		randf_range(WORLD_RECT.position.x, WORLD_RECT.end.x),
-		randf_range(WORLD_RECT.position.y, WORLD_RECT.end.y)
+		randf_range(rect.position.x, rect.end.x),
+		randf_range(rect.position.y, rect.end.y)
 	)
+
+
+## Границы поля. Пока дублируют world_rect спавнера, на волне 2 уедет
+## в общий конфиг.
+func _field_rect() -> Rect2:
+	return Rect2(16, 16, 288, 188)
 
 
 func _update_visuals() -> void:
