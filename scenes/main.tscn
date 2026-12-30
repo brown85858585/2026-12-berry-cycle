@@ -5,27 +5,27 @@
 [ext_resource type="Script" uid="uid://byw2lbuo1n8d6" path="res://scripts/flower_spawner.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://cj3rk47o7ned5" path="res://scripts/ambient_gusts.gd" id="5_amb"]
 [ext_resource type="Script" uid="uid://c63fubu8w8t8h" path="res://scripts/window_drag.gd" id="5_tbgi4"]
+[ext_resource type="Script" path="res://scripts/window_passthrough.gd" id="6_pass"]
 
-[node name="Main" type="Node2D" unique_id=220152230]
+[node name="Main" type="Node2D"]
 
-[node name="Ground" type="Polygon2D" parent="." unique_id=1526782942]
-color = Color(0.29, 0.49, 0.24, 1)
-polygon = PackedVector2Array(0, 0, 320, 0, 320, 220, 0, 220)
-
-[node name="Bot" parent="." unique_id=2084436784 instance=ExtResource("2_bot")]
+[node name="Bot" parent="." instance=ExtResource("2_bot")]
 position = Vector2(160, 110)
 
-[node name="UI" parent="." unique_id=1305809580 instance=ExtResource("3_ui")]
+[node name="UI" parent="." instance=ExtResource("3_ui")]
 visible = false
 
-[node name="Flowers" type="Node2D" parent="." unique_id=2125695134]
+[node name="Flowers" type="Node2D" parent="."]
 script = ExtResource("4_jyhfs")
 min_flowers = 5
 max_flowers = 7
 
-[node name="Ambient" type="Node" parent="." unique_id=263462371]
+[node name="Ambient" type="Node" parent="."]
 script = ExtResource("5_amb")
 gust_volume = 0.1
 
-[node name="window_drag" type="Node" parent="." unique_id=1433797131]
+[node name="WindowDrag" type="Node" parent="."]
 script = ExtResource("5_tbgi4")
+
+[node name="WindowPassthrough" type="Node" parent="."]
+script = ExtResource("6_pass")
