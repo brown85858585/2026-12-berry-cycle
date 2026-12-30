@@ -1,11 +1,11 @@
 class_name AmbientGusts
 extends Node
-## Фоновый ветер: эмбиент не играет постоянно, а изредка запускает одно из
-## двух долгих дуновений (ambient_wind_gust_1.wav / ambient_wind_gust_2.wav).
-## Плеер — узел сцены main.tscn (Ambient/Gust): сам сэмпл и его громкость
-## меняются в инспекторе, скрипт только планирует паузы и выбирает дуновение.
+## Фоновый ветер: эмбиент не играет постоянно, а изредка запускает дуновение.
+## Плеер берется из сцены (Ambient/Gust), если он там есть; если узла нет —
+## скрипт создает AudioStreamPlayer сам, поэтому сцена не обязана его
+## содержать (раньше отсюда была ошибка "finished on null instance").
 
-## Короткие варианты дуновений. Два файла — два разных порыва ветра.
+## Дуновения ветра. Добавьте свои файлы в массив, если заведете второй сэмпл.
 const GUSTS: Array[AudioStream] = [
 	preload("res://assets/audio/ambient_wind_loop.wav")
 ]
@@ -22,12 +22,16 @@ const GUSTS: Array[AudioStream] = [
 			_apply_volume()
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-
-@onready var _player: AudioStreamPlayer = $Gust
+var _player: AudioStreamPlayer
 
 
 func _ready() -> void:
 	Services.register(&"ambient", self)
+	_player = get_node_or_null(^"Gust") as AudioStreamPlayer
+	if _player == null:
+		_player = AudioStreamPlayer.new()
+		_player.name = &"Gust"
+		add_child(_player)
 	_apply_volume()
 	_player.finished.connect(_on_gust_finished)
 	_schedule_next_gust()
