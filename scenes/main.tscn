@@ -5,27 +5,31 @@
 [ext_resource type="Script" uid="uid://byw2lbuo1n8d6" path="res://scripts/flower_spawner.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://cj3rk47o7ned5" path="res://scripts/ambient_gusts.gd" id="5_amb"]
 [ext_resource type="Script" uid="uid://c63fubu8w8t8h" path="res://scripts/window_drag.gd" id="5_tbgi4"]
-[ext_resource type="Script" path="res://scripts/window_passthrough.gd" id="6_pass"]
+[ext_resource type="Script" uid="uid://cxm60m2okgbc7" path="res://scripts/window_passthrough.gd" id="6_pass"]
+[ext_resource type="Script" uid="uid://pjajl5ei5104" path="res://scripts/editor_background.gd" id="7_o6xl0"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=368226252]
 
-[node name="Bot" parent="." instance=ExtResource("2_bot")]
+[node name="Bot" parent="." unique_id=524379680 instance=ExtResource("2_bot")]
 position = Vector2(160, 110)
 
-[node name="UI" parent="." instance=ExtResource("3_ui")]
+[node name="UI" parent="." unique_id=1668274289 instance=ExtResource("3_ui")]
 visible = false
 
-[node name="Flowers" type="Node2D" parent="."]
+[node name="Flowers" type="Node2D" parent="." unique_id=1885854005]
 script = ExtResource("4_jyhfs")
 min_flowers = 5
 max_flowers = 7
 
-[node name="Ambient" type="Node" parent="."]
+[node name="Ambient" type="Node" parent="." unique_id=2140772321]
 script = ExtResource("5_amb")
 gust_volume = 0.1
 
-[node name="WindowDrag" type="Node" parent="."]
+[node name="WindowDrag" type="Node" parent="." unique_id=1823641684]
 script = ExtResource("5_tbgi4")
 
-[node name="WindowPassthrough" type="Node" parent="."]
+[node name="WindowPassthrough" type="Node" parent="." unique_id=1806578638]
 script = ExtResource("6_pass")
+
+[node name="EditorBackground" type="Node2D" parent="." unique_id=1828153731]
+script = ExtResource("7_o6xl0")
