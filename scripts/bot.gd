@@ -18,6 +18,28 @@ signal status_changed(text: String)
 ## Как часто бот осматривает поле в поисках сухого цветка, сек.
 @export var scan_interval: float = 0.4
 
+@export_group("Поток воды")
+## Настройки конуса волн полива. Узел волн создаётся кодом, поэтому
+## крутилки живут здесь, на боте, и в _ready() переносятся в волну.
+## Значения по умолчанию продублированы в water_waves.gd.
+## Цвет воды.
+@export var waves_color: Color = Color(0.45, 0.75, 1.0, 0.9)
+## Дальность полива, пиксели (радиус последней дуги). Обычно чуть больше
+## water_reach, чтобы струя доходила до цветка.
+@export var waves_max_radius: float = 22.0
+## Радиус первой дуги, пиксели.
+@export var waves_min_radius: float = 4.0
+## Половинный угол конуса, градусы.
+@export var waves_cone_half_angle_deg: float = 32.0
+## Сколько волн одновременно летит по конусу.
+@export var waves_count: int = 3
+## Скорость разлёта волны, пиксели в сек.
+@export var waves_speed: float = 45.0
+## Пауза между волнами, сек.
+@export var waves_spawn_interval: float = 0.22
+## Толщина линии дуги.
+@export var waves_line_width: float = 1.5
+
 const STATE_IDLE := &"idle"
 const STATE_WALK := &"walk"
 const STATE_TO_FLOWER := &"walk_to_flower"
@@ -58,9 +80,22 @@ func _ready() -> void:
 
 	_waves = WaterWaves.new()
 	_waves.visible = false
+	_apply_wave_settings()
 	add_child(_waves)
 
 	_pick_new_target()
+
+
+## Переносит инспекторные настройки бота в созданный узел волн.
+func _apply_wave_settings() -> void:
+	_waves.wave_color = waves_color
+	_waves.max_radius = waves_max_radius
+	_waves.min_radius = waves_min_radius
+	_waves.cone_half_angle_deg = waves_cone_half_angle_deg
+	_waves.wave_count = waves_count
+	_waves.wave_speed = waves_speed
+	_waves.spawn_interval = waves_spawn_interval
+	_waves.line_width = waves_line_width
 
 
 func _physics_process(delta: float) -> void:
@@ -158,17 +193,11 @@ func _change_state(new_state: StringName) -> void:
 
 
 func _pick_new_target() -> void:
-	var rect := _field_rect()
+	var rect := GameConfig.WORLD_RECT
 	_target = Vector2(
 		randf_range(rect.position.x, rect.end.x),
 		randf_range(rect.position.y, rect.end.y)
 	)
-
-
-## Границы поля. Пока дублируют world_rect спавнера, на волне 2 уедет
-## в общий конфиг.
-func _field_rect() -> Rect2:
-	return Rect2(16, 16, 288, 188)
 
 
 func _update_visuals() -> void:
