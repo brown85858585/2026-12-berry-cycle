@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5c08jdpil87v" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" uid="uid://d1c5m20xhyx0s" path="res://scenes/bot.tscn" id="2_bot"]
-[ext_resource type="PackedScene" uid="uid://1ly406bnn3rc" path="res://scenes/ui.tscn" id="3_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_ui"]
 [ext_resource type="Script" uid="uid://byw2lbuo1n8d6" path="res://scripts/flower_spawner.gd" id="4_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=220152230]
@@ -16,7 +16,6 @@ polygon = PackedVector2Array(0, 0, 320, 0, 320, 220, 0, 220)
 position = Vector2(160, 110)
 
 [node name="UI" parent="." unique_id=1305809580 instance=ExtResource("3_ui")]
-visible = false
 
 [node name="Flowers" type="Node2D" parent="." unique_id=2125695134]
 script = ExtResource("4_jyhfs")

@@ -1,36 +1,54 @@
+## ui.gd — HUD: статус бота и подсказка про звук.
+## Подписывается на бота через сервис-локатор (AGENTS.md).
 extends CanvasLayer
-## Этап 1: интерфейс со статусом и переключателем звука (клавиша M).
-## Звуков в проекте пока нет, но шина Master глушится уже сейчас:
-## когда появятся звуки, клавиша будет работать без переделок.
 
-@onready var _status_label: Label = $Root/StatusLabel
-@onready var _mute_label: Label = $Root/MuteLabel
+## Общая прозрачность интерфейса. Настраивается в инспекторе узла UI
+## (группа "Прозрачность UI"), сцену руками править не нужно.
+@export_range(0.0, 1.0, 0.05) var ui_opacity: float = 1.0:
+	set(value):
+		ui_opacity = clampf(value, 0.0, 1.0)
+		if is_node_ready():
+			_apply_opacity()
 
-var _muted: bool = false
+
+@onready var _root: Control = %Root
+@onready var _status_label: Label = %StatusLabel
+@onready var _mute_label: Label = %MuteLabel
 
 
 func _ready() -> void:
-	# Бот регистрируется в Services в своём _ready(); в main.tscn узел Bot
-	# стоит выше UI, поэтому к этому моменту ссылка уже есть.
-	var bot: Variant = Services.get_service(&"bot")
+	_apply_opacity()
+	var bot: Node = Services.get_service(&"bot")
 	bot.status_changed.connect(_on_bot_status_changed)
 	_update_mute_label()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
-		_toggle_mute()
-
-
-func _toggle_mute() -> void:
-	_muted = not _muted
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), _muted)
-	_update_mute_label()
-
-
-func _update_mute_label() -> void:
-	_mute_label.text = "M: звук вкл" if _muted else "M: звук выкл"
+func _apply_opacity() -> void:
+	if _root != null:
+		_root.modulate.a = ui_opacity
 
 
 func _on_bot_status_changed(text: String) -> void:
-	_status_label.text = "Коровка: " + text
+	_set_label_text(_status_label, "Коровка: %s" % text)
+
+
+func _update_mute_label() -> void:
+	var master := AudioServer.get_bus_index("Master")
+	_set_label_text(_mute_label, "M: звук выкл" if AudioServer.is_bus_mute(master) else "M: звук вкл")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == KEY_M:
+		var master := AudioServer.get_bus_index("Master")
+		AudioServer.set_bus_mute(master, not AudioServer.is_bus_mute(master))
+		_update_mute_label()
+
+
+## Записывает текст только если лейбл найден: сломанное дерево сцены
+## больше не роняет игру, а пишет в консоль, что именно потерялось.
+func _set_label_text(label: Label, value: String) -> void:
+	if label == null:
+		push_warning("UI: лейбл не найден — проверь дерево scenes/ui.tscn (Root/StatusLabel, Root/MuteLabel)")
+		return
+	label.text = value
