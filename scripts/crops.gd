@@ -9,7 +9,7 @@ extends RefCounted
 ## Кадр i стадии культуры слева лежит в (16 + 16*i, ряд*16),
 ## справа — в (112 + 16*i, ряд*16). Первые 4 кадра каждой пары — стадии
 ## роста/увядания: 0 самый живой, 3 самый вялый.
-const SHEET := preload("res://assets/Crop_Spritesheet.png")
+const SHEET := preload("res://assets/sprites/Crop_Spritesheet.png")
 const FRAME_SIZE := 16
 const STAGE_COUNT := 4
 const ANIM_SPEED := 5.0
@@ -29,7 +29,6 @@ const LAYOUT: Dictionary[StringName, Vector2i] = {
 	&"orange": Vector2i(8, 0),     &"avocado": Vector2i(8, 1),
 	&"corn": Vector2i(9, 0),       &"sunflower": Vector2i(9, 1),
 }
-
 ## Полный список культур. Должен совпадать с ключами LAYOUT.
 const CROPS: Array[StringName] = [
 	&"turnip", &"rose", &"cucumber", &"tulip", &"tomato",

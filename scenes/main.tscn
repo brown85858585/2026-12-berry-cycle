@@ -1,9 +1,11 @@
-[gd_scene format=3 uid="uid://7k414io5gla8"]
+[gd_scene load_steps=7 format=3 uid="uid://7k414io5gla8"]
 
 [ext_resource type="Script" uid="uid://b5c08jdpil87v" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" uid="uid://d1c5m20xhyx0s" path="res://scenes/bot.tscn" id="2_bot"]
 [ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_ui"]
 [ext_resource type="Script" uid="uid://byw2lbuo1n8d6" path="res://scripts/flower_spawner.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://cj3rk47o7ned5" path="res://scripts/ambient_gusts.gd" id="5_amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient_wind_loop.wav" id="6_wind"]
 
 [node name="Main" type="Node2D" unique_id=220152230]
 script = ExtResource("1_main")
@@ -22,3 +24,10 @@ visible = false
 script = ExtResource("4_jyhfs")
 min_flowers = 5
 max_flowers = 7
+
+[node name="Ambient" type="Node" parent="." unique_id=263462371]
+script = ExtResource("5_amb")
+gust_volume = 0.1
+
+[node name="Gust" type="AudioStreamPlayer" parent="Ambient"]
+stream = ExtResource("6_wind")

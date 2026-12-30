@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://d1c5m20xhyx0s"]
 
 [ext_resource type="Script" uid="uid://cqx2n06y7vsfc" path="res://scripts/bot.gd" id="1_bot"]
-[ext_resource type="Texture2D" uid="uid://ruykjw5rs0eo" path="res://assets/Gum Bot sprites.png" id="2_sheet"]
+[ext_resource type="Texture2D" uid="uid://ruykjw5rs0eo" path="res://assets/sprites/Gum Bot sprites.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://1y16i4d5wr50" path="res://scripts/bot_audio.gd" id="3_botaudio"]
+[ext_resource type="Script" uid="uid://dkeoswlxuex4a" path="res://scripts/water_waves.gd" id="4_waves"]
+[ext_resource type="AudioStream" uid="uid://bp1l3tochp1os" path="res://assets/audio/watering_loop.wav" id="7_watering"]
 
 [sub_resource type="AtlasTexture" id="at_idle"]
 atlas = ExtResource("2_sheet")
@@ -129,3 +132,21 @@ autoplay = "idle"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1968037165]
 shape = SubResource("CircleShape2D_bot")
+
+[node name="WaterWaves" type="Node2D" parent="." unique_id=662003717]
+visible = false
+position = Vector2(0, -6)
+script = ExtResource("4_waves")
+
+[node name="Audio" type="Node" parent="." unique_id=629693599]
+script = ExtResource("3_botaudio")
+
+[node name="Steps" type="AudioStreamPlayer" parent="Audio" unique_id=1352471502]
+volume_db = -40.0
+
+[node name="PeepIdle" type="AudioStreamPlayer" parent="Audio" unique_id=1464799973]
+volume_db = -16.0
+
+[node name="Watering" type="AudioStreamPlayer" parent="Audio" unique_id=2135964537]
+stream = ExtResource("7_watering")
+volume_db = -25.0
