@@ -1,17 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://pj8hitada83i"]
 
-[ext_resource type="Script" path="res://scripts/ui.gd" id="1_ui"]
-[ext_resource type="AudioStream" path="res://assets/audio/ui_click.wav" id="2_click"]
+[ext_resource type="Script" uid="uid://bvqoom2csowel" path="res://scripts/ui.gd" id="1_ui"]
 
-[node name="UI" type="CanvasLayer"]
+[node name="UI" type="CanvasLayer" unique_id=2125177865]
 script = ExtResource("1_ui")
+ui_opacity = 0.5
 
-[node name="UiClick" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("2_click")
-volume_db = -20.0
-
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=1880774215]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5882353)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,28 +17,115 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="StatusLabel" type="Label" parent="Root"]
+[node name="StatusLabel" type="Label" parent="Root" unique_id=2054000875]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 0
+visible = false
+layout_mode = 0
 offset_left = 8.0
 offset_top = 6.0
-offset_right = 208.0
+offset_right = 128.0
 offset_bottom = 22.0
 theme_override_font_sizes/font_size = 8
-text = "Бот: ..."
+text = "Коровка: ..."
 
-[node name="MuteLabel" type="Label" parent="Root"]
-unique_name_in_owner = true
+[node name="Buttons" type="HBoxContainer" parent="Root" unique_id=978879464]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -168.0
-offset_top = 6.0
-offset_right = -8.0
-offset_bottom = 22.0
+offset_left = -64.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 24.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 8
-text = "M: звук вкл"
-horizontal_alignment = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="MuteButton" type="TextureButton" parent="Root/Buttons" unique_id=759231964]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ReloadButton" type="TextureButton" parent="Root/Buttons" unique_id=386764249]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="Root/Buttons" unique_id=1843765384]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ConfirmDialog" type="Control" parent="Root" unique_id=2049091167]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root/ConfirmDialog" unique_id=121348236]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Panel" type="PanelContainer" parent="Root/ConfirmDialog" unique_id=546159690]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -40.0
+offset_right = 76.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/ConfirmDialog/Panel" unique_id=303235903]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Header" type="HBoxContainer" parent="Root/ConfirmDialog/Panel/VBox" unique_id=1623012171]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="DoorIcon" type="TextureRect" parent="Root/ConfirmDialog/Panel/VBox/Header" unique_id=1229050913]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Root/ConfirmDialog/Panel/VBox/Header" unique_id=1770166748]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "?"
+
+[node name="Row" type="HBoxContainer" parent="Root/ConfirmDialog/Panel/VBox" unique_id=1936893992]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="NoButton" type="TextureButton" parent="Root/ConfirmDialog/Panel/VBox/Row" unique_id=549519307]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="YesButton" type="TextureButton" parent="Root/ConfirmDialog/Panel/VBox/Row" unique_id=780099687]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+stretch_mode = 5

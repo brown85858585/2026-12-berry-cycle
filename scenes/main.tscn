@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7k414io5gla8"]
 
 [ext_resource type="PackedScene" uid="uid://d1c5m20xhyx0s" path="res://scenes/bot.tscn" id="2_bot"]
-[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_ui"]
+[ext_resource type="PackedScene" uid="uid://pj8hitada83i" path="res://scenes/ui.tscn" id="3_ui"]
 [ext_resource type="Script" uid="uid://byw2lbuo1n8d6" path="res://scripts/flower_spawner.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://cj3rk47o7ned5" path="res://scripts/ambient_gusts.gd" id="5_amb"]
 [ext_resource type="Script" uid="uid://c63fubu8w8t8h" path="res://scripts/window_drag.gd" id="5_tbgi4"]
@@ -14,7 +14,6 @@
 position = Vector2(160, 110)
 
 [node name="UI" parent="." unique_id=1668274289 instance=ExtResource("3_ui")]
-visible = false
 
 [node name="Flowers" type="Node2D" parent="." unique_id=1885854005]
 script = ExtResource("4_jyhfs")
@@ -33,3 +32,4 @@ script = ExtResource("6_pass")
 
 [node name="EditorBackground" type="Node2D" parent="." unique_id=1828153731]
 script = ExtResource("7_o6xl0")
+label_text = ""
