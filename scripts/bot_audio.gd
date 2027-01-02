@@ -1,21 +1,9 @@
 class_name BotAudio
 extends Node
-## Звуки бота: шаги при ходьбе, писк при переходе в отдых, луп воды при поливе.
-## Живёт в scenes/bot.tscn как узел Bot/Audio: пауза шагов, разброс высоты
-## и набор шагов — на этом узле, звук и громкость каждого эффекта —
-## на дочерних плеерах (Steps, PeepIdle, Watering) в инспекторе.
-##
-## bot.gd не публикует сигнал смены состояния (только status_changed с текстом),
-## поэтому BotAudio читает bot.state каждый кадр.
-## Плееры необязательны: если узла нет или сэмпл не назначен,
-## звук просто не играет и ошибок не возникает.
 
-## Пауза между шагами при ходьбе, сек.
 @export var step_interval: float = 0.35
-## Разброс высоты шага: каждый шаг звучит чуть иначе.
 @export var step_pitch_min: float = 0.9
 @export var step_pitch_max: float = 1.1
-## Сэмплы шагов: играются по одному случайно, с высотой из диапазона выше.
 @export var step_streams: Array[AudioStream] = [
 	preload("res://assets/audio/steps/step_1.wav"),
 	preload("res://assets/audio/steps/step_2.wav"),
@@ -50,8 +38,6 @@ func _process(delta: float) -> void:
 	var new_state: StringName = _bot.get(&"state")
 	if new_state != _state:
 		_state = new_state
-		# Переход в отдых озвучивается писком; переход в полив озвучен
-		# самим лупом воды, отдельный писк ему не нужен.
 		if new_state == &"idle" and _peep_idle != null and _peep_idle.stream != null:
 			_peep_idle.play()
 	if (new_state == &"walk" or new_state == &"walk_to_flower") and _steps != null:

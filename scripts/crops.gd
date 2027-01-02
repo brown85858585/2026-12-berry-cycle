@@ -1,14 +1,6 @@
 class_name Crops
 extends RefCounted
-## Единый источник данных о культурах: спрайтлист, список культур,
-## разметка рядов и генерация кадров из Crop_Spritesheet.png.
-## Раньше всё это дублировалось в flower_frames.tres (80 ручных AtlasTexture)
-## и в спавнере. Новая культура = одна строка в LAYOUT + строка в CROPS.
 
-## Формат спрайтлиста: 10 рядов по 2 культуры, 16x16 без отступов.
-## Кадр i стадии культуры слева лежит в (16 + 16*i, ряд*16),
-## справа — в (112 + 16*i, ряд*16). Первые 4 кадра каждой пары — стадии
-## роста/увядания: 0 самый живой, 3 самый вялый.
 const SHEET := preload("res://assets/sprites/Crop_Spritesheet.png")
 const FRAME_SIZE := 16
 const STAGE_COUNT := 4
@@ -16,7 +8,6 @@ const ANIM_SPEED := 5.0
 const LEFT_X := 16
 const RIGHT_X := 112
 
-## Культура -> (номер ряда, половина листа: 0 левая, 1 правая).
 const LAYOUT: Dictionary[StringName, Vector2i] = {
 	&"turnip": Vector2i(0, 0),     &"rose": Vector2i(0, 1),
 	&"cucumber": Vector2i(1, 0),   &"tulip": Vector2i(1, 1),
@@ -29,7 +20,6 @@ const LAYOUT: Dictionary[StringName, Vector2i] = {
 	&"orange": Vector2i(8, 0),     &"avocado": Vector2i(8, 1),
 	&"corn": Vector2i(9, 0),       &"sunflower": Vector2i(9, 1),
 }
-## Полный список культур. Должен совпадать с ключами LAYOUT.
 const CROPS: Array[StringName] = [
 	&"turnip", &"rose", &"cucumber", &"tulip", &"tomato",
 	&"melon", &"eggplant", &"lemon", &"pineapple", &"rice",
@@ -37,12 +27,9 @@ const CROPS: Array[StringName] = [
 	&"coffee", &"orange", &"avocado", &"corn", &"sunflower",
 ]
 
-## Кэш общих кадров: SpriteFrames собирается один раз на всю игру.
 static var _shared_frames: SpriteFrames
 
 
-## Кадры всех культур одним ресурсом. Цветок берёт отсюда
-## вместо файла flower_frames.tres.
 static func frames() -> SpriteFrames:
 	if _shared_frames == null:
 		_shared_frames = build_frames()

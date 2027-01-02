@@ -1,29 +1,13 @@
 class_name WaterWaves
 extends Node2D
-## Эффект полива: расходящиеся волны-дуги в конусе перед ботом.
-## Рисуется кодом в _draw(), спрайты и анимации не нужны.
-## Узел сам управляет своей жизнью: start() запускает поток волн,
-## stop() гасит его, aim() поворачивает конус на цель.
-## Живёт не в сцене, а создаётся ботом, поэтому в инспекторе не виден.
-## Все параметры дублируются @export-ами бота (группа "Поток воды");
-## значения ниже — умолчания и запас на случай, если волны появятся
-## где-то ещё, помимо бота.
 
-## Цвет воды.
 @export var wave_color: Color = Color(0.45, 0.75, 1.0, 0.9)
-## Радиус последней дуги, пиксели (дальность полива).
 @export var max_radius: float = 22.0
-## Радиус первой дуги, пиксели.
 @export var min_radius: float = 4.0
-## Половинный угол конуса, градусы.
 @export var cone_half_angle_deg: float = 32.0
-## Сколько волн одновременно летит по конусу.
 @export var wave_count: int = 3
-## Скорость разлёта волны, пиксели в сек.
 @export var wave_speed: float = 45.0
-## Пауза между волнами, сек.
 @export var spawn_interval: float = 0.22
-## Толщина линии дуги.
 @export var line_width: float = 1.5
 
 var active: bool = false
@@ -78,8 +62,6 @@ func _draw() -> void:
 		var alpha: float = (1.0 - progress) * wave_color.a
 		var outer := Color(wave_color.r, wave_color.g, wave_color.b, alpha)
 		var inner := Color(wave_color.r, wave_color.g, wave_color.b, alpha * 0.5)
-		# Основная дуга конуса и вторая, уже и по радиусу, и по углу —
-		# вместе они дают эффект «живой» волны, а не одного кольца.
 		draw_arc(Vector2.ZERO, radius, -half_angle, half_angle, 20, outer, line_width, true)
 		draw_arc(
 			Vector2.ZERO, radius * 0.75,

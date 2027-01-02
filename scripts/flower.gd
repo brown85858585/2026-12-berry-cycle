@@ -1,14 +1,9 @@
 class_name Flower
 extends Area2D
-## Цветок с жизненным циклом: свежий -> вянет -> завял.
-## Стадии берутся из кадров анимации культуры: кадр 0 самый живой,
-## последний самый вялый. Полив возвращает цветок в начало цикла.
-## Для бота: цветок в группе "flowers", у него есть can_be_watered() и water().
 
 signal state_changed(stage: int)
 signal watered
 
-## Полное время увядания, сек. Каждый цветок получает случайное в этом диапазоне.
 @export var wither_min: int = 10
 @export var wither_max: int = 20
 
@@ -23,10 +18,6 @@ var _stage_timer: float = 0.0
 
 
 func _ready() -> void:
-	# Кадры генерирует Crops из спрайтлиста. Присваиваем безусловно:
-	# в flower.tscn кадров больше нет, а в 4.7 назначать animation
-	# спрайту без frames нельзя — отсюда была ошибка "There is no
-	# animation with name 'turnip'" при спавне.
 	_sprite.sprite_frames = Crops.frames()
 	_restart()
 	_apply_stage()

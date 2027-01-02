@@ -1,21 +1,12 @@
 extends CharacterBody2D
-## Этап 1: бот поливает цветы.
-## Прогулка (walk/idle) -> путь к цветку (walk_to_flower) -> полив (watering).
-## Если все цветы политы, бот бродит по полю, как раньше.
 
 signal status_changed(text: String)
 
-## Скорость движения.
 @export var speed: float = 60.0
-## Истинно, если на спрайте бот смотрит вправо. Если на экране бот бежит
-## спиной вперёд, поменяйте этот флажок в инспекторе на false.
 @export var sprite_faces_right: bool = true
-## Дистанция, с которой бот начинает полив, пиксели.
 @export var water_reach: float = 16.0
-## Длительность полива одного цветка, сек.
 @export var water_duration_min: float = 0.5
 @export var water_duration_max: float = 1.0
-## Как часто бот осматривает поле в поисках сухого цветка, сек.
 @export var scan_interval: float = 0.4
 
 const STATE_IDLE := &"idle"
@@ -23,7 +14,6 @@ const STATE_WALK := &"walk"
 const STATE_TO_FLOWER := &"walk_to_flower"
 const STATE_WATERING := &"watering"
 
-## Текст статуса для каждого состояния — в одном месте, без match.
 const STATUS_TEXT := {
 	STATE_IDLE: "отдыхает",
 	STATE_WALK: "идёт",
@@ -43,7 +33,6 @@ var _water_timer: Timer
 
 
 func _ready() -> void:
-	# Бот регистрируется в сервис-локаторе; UI подписывается на него сам.
 	Services.register(&"bot", self)
 
 	_wait_timer = Timer.new()
