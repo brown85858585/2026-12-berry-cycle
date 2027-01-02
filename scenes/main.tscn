@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c63fubu8w8t8h" path="res://scripts/window_drag.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://cxm60m2okgbc7" path="res://scripts/window_passthrough.gd" id="6_pass"]
 [ext_resource type="Script" uid="uid://pjajl5ei5104" path="res://scripts/editor_background.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://1nh2ulqxgw2" path="res://scripts/ui_click_sound.gd" id="8_tipki"]
 
 [node name="Main" type="Node2D" unique_id=368226252]
 
@@ -33,3 +34,7 @@ script = ExtResource("6_pass")
 [node name="EditorBackground" type="Node2D" parent="." unique_id=1828153731]
 script = ExtResource("7_o6xl0")
 label_text = ""
+
+[node name="UIClickSound" type="Node" parent="." unique_id=17238810]
+script = ExtResource("8_tipki")
+click_volume = 0.4
